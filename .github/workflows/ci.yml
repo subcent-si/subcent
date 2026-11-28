@@ -18,7 +18,9 @@ jobs:
   # standard-library only by design, so this job installs nothing but the package.
   unittest:
     name: unittest (python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    # Pinned: setup-python has no Python 3.9 build for the ubuntu-26.04 runner image,
+    # but ubuntu-24.04 still ships one. Keep all matrix versions on the same image.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
