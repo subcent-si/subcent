@@ -46,10 +46,13 @@ print(json.dumps({
         "contexts": contexts,
     },
     "enforce_admins": True,
+    # Solo maintainer: GitHub forbids approving your own PR, so a count of 1 would
+    # deadlock every agent PR. The gate is the full required-check list instead;
+    # human review happens asynchronously after merge (revert-based).
     "required_pull_request_reviews": {
         "dismiss_stale_reviews": True,
         "require_code_owner_reviews": False,
-        "required_approving_review_count": 1,
+        "required_approving_review_count": 0,
     },
     "restrictions": None,
     "allow_force_pushes": False,

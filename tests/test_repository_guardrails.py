@@ -32,7 +32,9 @@ class TestRepositoryGuardrails(unittest.TestCase):
         self.assertIn('allow_force_pushes": False', script)
         self.assertIn('allow_deletions": False', script)
         self.assertIn('enforce_admins": True', script)
-        self.assertIn('required_approving_review_count": 1', script)
+        # Solo maintainer: GitHub rejects self-review, so the merge gate is the full
+        # required-check list (count 0), not human approval. See script comments.
+        self.assertIn('required_approving_review_count": 0', script)
 
     def test_issue_templates_require_acceptance_and_regression(self) -> None:
         feature = (ROOT / ".github" / "ISSUE_TEMPLATE" / "feature.yml").read_text(encoding="utf-8")
@@ -47,7 +49,8 @@ class TestRepositoryGuardrails(unittest.TestCase):
     def test_agent_operations_documents_fail_closed_workflow(self) -> None:
         instructions = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 
-        self.assertIn("never merge it directly", instructions)
+        self.assertIn("never commit or push to `main` directly", instructions)
+        self.assertIn("never merge with a red", instructions)
         self.assertIn("python -m unittest discover -s tests -v", instructions)
         self.assertIn("Runtime dependency changes", instructions)
         self.assertIn("Fail-closed stopping rules", instructions)

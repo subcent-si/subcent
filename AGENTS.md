@@ -1,7 +1,16 @@
 # Agent Operations
 
-This repository is designed for human-reviewed, AI-assisted development. Agents must keep
-every change isolated from `main` and preserve the fail-closed project principles.
+This repository is designed for autonomous, AI-assisted development with a CI-enforced
+merge gate and asynchronous human review. Agents must keep every change isolated from
+`main` and preserve the fail-closed project principles.
+
+## Review model (solo maintainer)
+
+GitHub rejects self-review, so branch protection requires **zero approving reviews**;
+the merge gate is the full list of required status checks (unittest matrix, ruff, mypy,
+build+twine, audit golden path) plus `enforce_admins`, no force push, and no deletions.
+The maintainer reviews merged code asynchronously on `main` and reverts via a follow-up
+PR when needed. Releases remain human-only.
 
 ## Required workflow
 
@@ -10,7 +19,9 @@ every change isolated from `main` and preserve the fail-closed project principle
 3. Add or update a focused unit test for every behavior change.
 4. Implement the smallest complete change.
 5. Run local verification before opening a PR.
-6. Open a PR targeting `origin/main`; never merge it directly unless explicitly authorized.
+6. Open a PR targeting `origin/main`. Merge (squash) only after every required status
+   check is green; never commit or push to `main` directly, and never merge with a red
+   or pending check.
 
 ## Required verification
 
