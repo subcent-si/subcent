@@ -6,6 +6,7 @@ import argparse
 import os
 import sqlite3
 import sys
+from contextlib import closing
 from typing import List, Optional, Sequence
 
 
@@ -24,7 +25,9 @@ def _run_audit(db_path: str, limit: int) -> int:
         return 0
 
     try:
-        with sqlite3.connect(db_path) as conn:
+        # closing() shuts the connection, not just its transaction, so the file
+        # is released while the process keeps running.
+        with closing(sqlite3.connect(db_path)) as conn, conn:
             cursor = conn.execute(
                 """
                 SELECT timestamp, status, amount, recipient, rationale, reason
