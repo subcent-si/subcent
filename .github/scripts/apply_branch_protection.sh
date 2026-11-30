@@ -13,18 +13,8 @@ if ! command -v gh >/dev/null 2>&1; then
   exit 1
 fi
 
-required_contexts=(
-  "unittest (python 3.9)"
-  "unittest (python 3.10)"
-  "unittest (python 3.11)"
-  "unittest (python 3.12)"
-  "unittest (python 3.13)"
-  "ruff"
-  "mypy"
-  "build"
-  "audit golden path"
-)
-
+# Context names MUST exactly match the job `name:` fields in .github/workflows/ci.yml,
+# otherwise GitHub waits forever for a check that no job ever reports.
 payload="$(python3 - <<'PY'
 import json
 
@@ -36,7 +26,7 @@ contexts = [
     "unittest (python 3.13)",
     "ruff",
     "mypy",
-    "build",
+    "build sdist + wheel",
     "audit golden path",
 ]
 
